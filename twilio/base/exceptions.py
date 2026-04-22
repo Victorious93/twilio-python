@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import sys
-from typing import Optional, List, Dict
+from typing import Optional, List, Dict, Union
 
 
 class TwilioException(Exception):
@@ -80,6 +80,40 @@ class TwilioRestException(TwilioException):
             return msg
         else:
             return "HTTP {0} error: {1}".format(self.status, self.msg)
+
+
+class RateLimitException(TwilioRestException):
+    """Raised when the Twilio API responds with HTTP 429 Too Many Requests.
+
+    Inherits from TwilioRestException so existing ``except TwilioRestException``
+    handlers continue to catch it.
+
+    :param str uri: The URI that was rate limited
+    :param str msg: Human-readable message
+    :param int|None code: Twilio-specific error code
+    :param str method: HTTP method used
+    :param float|None retry_after: Seconds parsed from Retry-After header,
+        or None if the header was absent
+    """
+
+    def __init__(
+        self,
+        uri: str,
+        msg: str = "Rate limit exceeded",
+        code: Optional[int] = None,
+        method: str = "GET",
+        details: Optional[object] = None,
+        retry_after: Optional[float] = None,
+    ):
+        super().__init__(
+            status=429,
+            uri=uri,
+            msg=msg,
+            code=code,
+            method=method,
+            details=details,
+        )
+        self.retry_after = retry_after
 
 
 class TwilioServiceException(TwilioException):

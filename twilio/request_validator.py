@@ -135,3 +135,25 @@ class RequestValidator(object):
         )
 
         return valid_body_hash and (valid_signature or valid_signature_with_port)
+
+    def validate_and_parse(self, uri, params, signature, event_type):
+        """Validate a Twilio webhook request and return the parsed typed event model.
+
+        Combines signature validation with structured payload parsing in one call.
+
+        :param uri: Full URI that Twilio requested on your server.
+        :param params: POST parameters from the request (dict or form-like object).
+        :param signature: Value of the X-Twilio-Signature header.
+        :param event_type: One of the WebhookEventType constants from
+            ``twilio.webhooks.models``.
+        :returns: Validated and parsed event dict.
+        :raises ValueError: If signature validation fails or event_type is unrecognised.
+        :raises KeyError: If required fields are missing from the payload.
+        """
+        # Deferred import keeps request_validator free of a hard dependency on
+        # twilio.webhooks (the module is opt-in for users who need typed events).
+        from twilio.webhooks.parser import parse_webhook
+
+        if not self.validate(uri, params, signature):
+            raise ValueError("Twilio webhook signature validation failed.")
+        return parse_webhook(params, event_type)
