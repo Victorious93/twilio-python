@@ -1185,7 +1185,7 @@ class Say(TwiML):
         Create a <W> element
 
         :param words: Words to speak
-        :param role: Customize the pronunciation of words by specifying the word’s part of speech or alternate meaning
+        :param role: Customize the pronunciation of words by specifying the word's part of speech or alternate meaning
         :param kwargs: additional attributes
 
         :returns: <W> element
@@ -1429,7 +1429,7 @@ class SsmlProsody(TwiML):
         Create a <W> element
 
         :param words: Words to speak
-        :param role: Customize the pronunciation of words by specifying the word’s part of speech or alternate meaning
+        :param role: Customize the pronunciation of words by specifying the word's part of speech or alternate meaning
         :param kwargs: additional attributes
 
         :returns: <W> element
@@ -1543,7 +1543,7 @@ class SsmlS(TwiML):
         Create a <W> element
 
         :param words: Words to speak
-        :param role: Customize the pronunciation of words by specifying the word’s part of speech or alternate meaning
+        :param role: Customize the pronunciation of words by specifying the word's part of speech or alternate meaning
         :param kwargs: additional attributes
 
         :returns: <W> element
@@ -1688,7 +1688,7 @@ class SsmlLang(TwiML):
         Create a <W> element
 
         :param words: Words to speak
-        :param role: Customize the pronunciation of words by specifying the word’s part of speech or alternate meaning
+        :param role: Customize the pronunciation of words by specifying the word's part of speech or alternate meaning
         :param kwargs: additional attributes
 
         :returns: <W> element
@@ -1813,7 +1813,7 @@ class SsmlP(TwiML):
         Create a <W> element
 
         :param words: Words to speak
-        :param role: Customize the pronunciation of words by specifying the word’s part of speech or alternate meaning
+        :param role: Customize the pronunciation of words by specifying the word's part of speech or alternate meaning
         :param kwargs: additional attributes
 
         :returns: <W> element
@@ -1927,7 +1927,7 @@ class SsmlEmphasis(TwiML):
         Create a <W> element
 
         :param words: Words to speak
-        :param role: Customize the pronunciation of words by specifying the word’s part of speech or alternate meaning
+        :param role: Customize the pronunciation of words by specifying the word's part of speech or alternate meaning
         :param kwargs: additional attributes
 
         :returns: <W> element

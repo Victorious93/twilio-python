@@ -36,8 +36,8 @@ class BrandVettingInstance(InstanceResource):
     :ivar date_updated: The date and time in GMT when the resource was last updated specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     :ivar date_created: The date and time in GMT when the resource was created specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     :ivar vetting_id: The unique identifier of the vetting from the third-party provider.
-    :ivar vetting_class: The type of vetting that has been conducted. One of “STANDARD” (Aegis) or “POLITICAL” (Campaign Verify).
-    :ivar vetting_status: The status of the import vetting attempt. One of “PENDING,” “SUCCESS,” or “FAILED”.
+    :ivar vetting_class: The type of vetting that has been conducted. One of "STANDARD" (Aegis) or "POLITICAL" (Campaign Verify).
+    :ivar vetting_status: The status of the import vetting attempt. One of "PENDING," "SUCCESS," or "FAILED".
     :ivar vetting_provider: 
     :ivar url: The absolute URL of the Brand Vetting resource.
     """

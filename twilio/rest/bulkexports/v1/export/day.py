@@ -29,7 +29,7 @@ class DayInstance(InstanceResource):
     :ivar size: The size of the day's data file in bytes
     :ivar create_date: The ISO 8601 format date when resources is created
     :ivar friendly_name: The friendly name specified when creating the job
-    :ivar resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+    :ivar resource_type: The type of communication - Messages, Calls, Conferences, and Participants
     """
 
     def __init__(
@@ -123,7 +123,7 @@ class DayContext(InstanceContext):
         Initialize the DayContext
 
         :param version: Version that contains the resource
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
         :param day: The ISO 8601 format date of the resources in the file, for a UTC day
         """
         super().__init__(version)
@@ -267,7 +267,7 @@ class DayList(ListResource):
         Initialize the DayList
 
         :param version: Version that contains the resource
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
 
         """
         super().__init__(version)

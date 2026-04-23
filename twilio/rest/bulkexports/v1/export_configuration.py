@@ -26,7 +26,7 @@ class ExportConfigurationInstance(InstanceResource):
     :ivar enabled: If true, Twilio will automatically generate every day's file when the day is over.
     :ivar webhook_url: Stores the URL destination for the method specified in webhook_method.
     :ivar webhook_method: Sets whether Twilio should call a webhook URL when the automatic generation is complete, using GET or POST. The actual destination is set in the webhook_url
-    :ivar resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+    :ivar resource_type: The type of communication - Messages, Calls, Conferences, and Participants
     :ivar url: The URL of this resource.
     """
 
@@ -201,7 +201,7 @@ class ExportConfigurationContext(InstanceContext):
         Initialize the ExportConfigurationContext
 
         :param version: Version that contains the resource
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
         """
         super().__init__(version)
 
@@ -476,7 +476,7 @@ class ExportConfigurationList(ListResource):
         """
         Constructs a ExportConfigurationContext
 
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
         """
         return ExportConfigurationContext(self._version, resource_type=resource_type)
 
@@ -484,7 +484,7 @@ class ExportConfigurationList(ListResource):
         """
         Constructs a ExportConfigurationContext
 
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
         """
         return ExportConfigurationContext(self._version, resource_type=resource_type)
 

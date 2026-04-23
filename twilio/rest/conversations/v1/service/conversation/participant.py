@@ -41,8 +41,8 @@ class ParticipantInstance(InstanceResource):
     :ivar date_created: The date on which this resource was created.
     :ivar date_updated: The date on which this resource was last updated.
     :ivar url: An absolute API resource URL for this participant.
-    :ivar last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-    :ivar last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+    :ivar last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+    :ivar last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
     """
 
     def __init__(
@@ -231,8 +231,8 @@ class ParticipantInstance(InstanceResource):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: The updated ParticipantInstance
         """
@@ -275,8 +275,8 @@ class ParticipantInstance(InstanceResource):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: The updated ParticipantInstance
         """
@@ -319,8 +319,8 @@ class ParticipantInstance(InstanceResource):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: ApiResponse with instance, status code, and headers
         """
@@ -363,8 +363,8 @@ class ParticipantInstance(InstanceResource):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: ApiResponse with instance, status code, and headers
         """
@@ -712,8 +712,8 @@ class ParticipantContext(InstanceContext):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: The updated ParticipantInstance
         """
@@ -763,8 +763,8 @@ class ParticipantContext(InstanceContext):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: ApiResponse with instance, status code, and headers
         """
@@ -869,8 +869,8 @@ class ParticipantContext(InstanceContext):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: The updated ParticipantInstance
         """
@@ -920,8 +920,8 @@ class ParticipantContext(InstanceContext):
         :param role_sid: The SID of a conversation-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the participant.
         :param messaging_binding_proxy_address: The address of the Twilio phone number that the participant is in contact with. 'null' value will remove it.
         :param messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS. 'null' value will remove it.
-        :param last_read_message_index: Index of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
-        :param last_read_timestamp: Timestamp of last “read” message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_message_index: Index of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
+        :param last_read_timestamp: Timestamp of last "read" message in the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for the Participant.
 
         :returns: ApiResponse with instance, status code, and headers
         """

@@ -27,7 +27,7 @@ from twilio.rest.bulkexports.v1.export.job import JobList
 
 class ExportInstance(InstanceResource):
     """
-    :ivar resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+    :ivar resource_type: The type of communication - Messages, Calls, Conferences, and Participants
     :ivar url: The URL of this resource.
     :ivar links: Contains a dictionary of URL links to nested resources of this Export.
     """
@@ -131,7 +131,7 @@ class ExportContext(InstanceContext):
         Initialize the ExportContext
 
         :param version: Version that contains the resource
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
         """
         super().__init__(version)
 
@@ -296,7 +296,7 @@ class ExportList(ListResource):
         """
         Constructs a ExportContext
 
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
         """
         return ExportContext(self._version, resource_type=resource_type)
 
@@ -304,7 +304,7 @@ class ExportList(ListResource):
         """
         Constructs a ExportContext
 
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
         """
         return ExportContext(self._version, resource_type=resource_type)
 

@@ -25,7 +25,7 @@ from twilio.base.page import Page
 class ExportCustomJobInstance(InstanceResource):
     """
     :ivar friendly_name: The friendly name specified when creating the job
-    :ivar resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+    :ivar resource_type: The type of communication - Messages, Calls, Conferences, and Participants
     :ivar start_day: The start day for the custom export specified when creating the job
     :ivar end_day: The end day for the export specified when creating the job
     :ivar webhook_url: The optional webhook url called on completion of the job. If this is supplied, `WebhookMethod` must also be supplied.
@@ -96,7 +96,7 @@ class ExportCustomJobList(ListResource):
         Initialize the ExportCustomJobList
 
         :param version: Version that contains the resource
-        :param resource_type: The type of communication – Messages, Calls, Conferences, and Participants
+        :param resource_type: The type of communication - Messages, Calls, Conferences, and Participants
 
         """
         super().__init__(version)

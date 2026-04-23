@@ -28,8 +28,8 @@ class SigningRequestConfigurationInstance(InstanceResource):
     :ivar friendly_name: This is the string that you assigned as a friendly name for describing the creation of the configuration.
     :ivar product: The product or service for which is requesting the signature.
     :ivar country: The country ISO code to apply the configuration.
-    :ivar email_subject: Subject of the email that the end client will receive ex: “Twilio Hosting Request”, maximum length of 255 characters.
-    :ivar email_message: Content of the email that the end client will receive ex: “This is a Hosting request from Twilio, please check the document and sign it”, maximum length of 5,000 characters.
+    :ivar email_subject: Subject of the email that the end client will receive ex: "Twilio Hosting Request", maximum length of 255 characters.
+    :ivar email_message: Content of the email that the end client will receive ex: "This is a Hosting request from Twilio, please check the document and sign it", maximum length of 5,000 characters.
     :ivar url_redirection: Url the end client will be redirected after signing a document.
     :ivar url:
     """

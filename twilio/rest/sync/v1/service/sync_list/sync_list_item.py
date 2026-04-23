@@ -103,7 +103,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Deletes the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: True if delete succeeds, False otherwise
         """
@@ -115,7 +115,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Asynchronous coroutine that deletes the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: True if delete succeeds, False otherwise
         """
@@ -129,7 +129,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Deletes the SyncListItemInstance with HTTP info
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: ApiResponse with success boolean, status code, and headers
         """
@@ -143,7 +143,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Asynchronous coroutine that deletes the SyncListItemInstance with HTTP info
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: ApiResponse with success boolean, status code, and headers
         """
@@ -198,7 +198,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Update the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
@@ -225,7 +225,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Asynchronous coroutine to update the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
@@ -252,7 +252,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Update the SyncListItemInstance with HTTP info
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
@@ -279,7 +279,7 @@ class SyncListItemInstance(InstanceResource):
         """
         Asynchronous coroutine to update the SyncListItemInstance with HTTP info
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
@@ -351,7 +351,7 @@ class SyncListItemContext(InstanceContext):
         """
         Deletes the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: True if delete succeeds, False otherwise
         """
@@ -364,7 +364,7 @@ class SyncListItemContext(InstanceContext):
         """
         Deletes the SyncListItemInstance and return response metadata
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: ApiResponse with success boolean, status code, and headers
         """
@@ -394,7 +394,7 @@ class SyncListItemContext(InstanceContext):
         """
         Asynchronous coroutine that deletes the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: True if delete succeeds, False otherwise
         """
@@ -407,7 +407,7 @@ class SyncListItemContext(InstanceContext):
         """
         Asynchronous coroutine that deletes the SyncListItemInstance and return response metadata
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
 
         :returns: ApiResponse with success boolean, status code, and headers
         """
@@ -561,7 +561,7 @@ class SyncListItemContext(InstanceContext):
         """
         Update the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
@@ -595,7 +595,7 @@ class SyncListItemContext(InstanceContext):
         """
         Update the SyncListItemInstance and return response metadata
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
@@ -668,7 +668,7 @@ class SyncListItemContext(InstanceContext):
         """
         Asynchronous coroutine to update the SyncListItemInstance
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
@@ -702,7 +702,7 @@ class SyncListItemContext(InstanceContext):
         """
         Asynchronous coroutine to update the SyncListItemInstance and return response metadata
 
-        :param if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
+        :param if_match: If provided, applies this mutation if (and only if) the "revision" field of this [map item] matches the provided value. This matches the semantics of (and is implemented with) the HTTP [If-Match header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match).
         :param data: A JSON string that represents an arbitrary, schema-less object that the List Item stores. Can be up to 16 KiB in length.
         :param ttl: An alias for `item_ttl`. If both parameters are provided, this value is ignored.
         :param item_ttl: How long, [in seconds](https://www.twilio.com/docs/sync/limits#sync-payload-limits), before the List Item expires (time-to-live) and is deleted.
