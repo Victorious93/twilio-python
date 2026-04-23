@@ -1,10 +1,12 @@
+import asyncio
 import logging
+import time
 from typing import Dict, Optional, Tuple
 
 from aiohttp import BasicAuth, ClientSession
 from aiohttp_retry import ExponentialRetry, RetryClient
 
-from twilio.http import AsyncHttpClient
+from twilio.http import AsyncHttpClient, _parse_retry_after
 from twilio.http.request import Request as TwilioRequest
 from twilio.http.response import Response
 
@@ -24,6 +26,7 @@ class AsyncTwilioHttpClient(AsyncHttpClient):
         logger: logging.Logger = _logger,
         proxy_url: Optional[str] = None,
         max_retries: Optional[int] = None,
+        max_retries_on_429: Optional[int] = None,
     ):
         """
         Constructor for the AsyncTwilioHttpClient
@@ -35,10 +38,15 @@ class AsyncTwilioHttpClient(AsyncHttpClient):
         :param logger
         :param proxy_url: Proxy URL
         :param max_retries: Maximum number of retries each request should attempt
+            (transport-level, via aiohttp-retry ExponentialRetry)
+        :param max_retries_on_429: Maximum number of retries when the API returns
+            HTTP 429 Too Many Requests. Sleeps for the Retry-After duration between
+            attempts. Defaults to None (no automatic retry on rate limit).
         """
         super().__init__(logger, True, timeout)
         self.proxy_url = proxy_url
         self.trace_configs = trace_configs
+        self.max_retries_on_429 = max_retries_on_429
         self.session = (
             ClientSession(trace_configs=self.trace_configs)
             if pool_connections
@@ -105,8 +113,33 @@ class AsyncTwilioHttpClient(AsyncHttpClient):
             session = ClientSession()
             temp = True
         self._test_only_last_request = TwilioRequest(**kwargs)
-        response = await session.request(**kwargs)
+
+        attempts_remaining = self.max_retries_on_429 or 0
+        elapsed_ms = 0.0
+        while True:
+            start = time.monotonic()
+            response = await session.request(**kwargs)
+            elapsed_ms = (time.monotonic() - start) * 1000
+
+            if response.status == 429 and attempts_remaining > 0:
+                retry_after = _parse_retry_after(response.headers.get("Retry-After"))
+                self.logger.warning(
+                    "Twilio API rate limit hit (HTTP 429) for %s %s. "
+                    "Retry-After: %.1fs. Attempts remaining: %d.",
+                    method.upper(),
+                    url,
+                    retry_after,
+                    attempts_remaining,
+                )
+                await asyncio.sleep(retry_after)
+                attempts_remaining -= 1
+                continue
+
+            break
+
         self.log_response(response.status, response)
+        self.logger.debug("Response received in %.1f ms", elapsed_ms)
+
         self._test_only_last_response = Response(
             response.status, await response.text(), response.headers
         )

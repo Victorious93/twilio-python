@@ -1,6 +1,6 @@
 import os
 import platform
-from typing import Dict, List, MutableMapping, Optional, Tuple
+from typing import Callable, Dict, List, MutableMapping, Optional, Tuple
 from urllib.parse import urlparse, urlunparse
 
 from twilio import __version__
@@ -24,6 +24,7 @@ class ClientBase(object):
         edge: Optional[str] = None,
         user_agent_extensions: Optional[List[str]] = None,
         credential_provider: Optional[CredentialProvider] = None,
+        max_retries_on_429: Optional[int] = None,
     ):
         """
         Initializes the Twilio Client
@@ -37,6 +38,8 @@ class ClientBase(object):
         :param edge: Twilio Edge to make requests to, defaults to None.
         :param user_agent_extensions: Additions to the user agent string
         :param credential_provider: credential provider for authentication method that needs to be used
+        :param max_retries_on_429: Number of times to retry when the API returns HTTP 429.
+            Only used when http_client is not provided (default TwilioHttpClient is created).
         """
 
         environment = environment or os.environ
@@ -58,8 +61,15 @@ class ClientBase(object):
         """ :type : str """
         self.auth = (self.username, self.password)
         """ :type : tuple(str, str) """
-        self.http_client: HttpClient = http_client or TwilioHttpClient()
+        self.http_client: HttpClient = http_client or TwilioHttpClient(
+            max_retries_on_429=max_retries_on_429
+        )
         """ :type : HttpClient """
+
+        self.before_request_hooks: List[Callable] = []
+        """ :type : list[Callable] """
+        self.after_response_hooks: List[Callable] = []
+        """ :type : list[Callable] """
 
     def request(
         self,
@@ -103,7 +113,11 @@ class ClientBase(object):
 
         uri = self.get_hostname(uri)
         filtered_data = self.copy_non_none_values(data)
-        return self.http_client.request(
+
+        for hook in self.before_request_hooks:
+            hook(method, uri, params, headers)
+
+        response = self.http_client.request(
             method,
             uri,
             params=params,
@@ -113,6 +127,29 @@ class ClientBase(object):
             timeout=timeout,
             allow_redirects=allow_redirects,
         )
+
+        for hook in self.after_response_hooks:
+            hook(response)
+
+        return response
+
+    def add_before_request_hook(
+        self,
+        hook: Callable[[str, str, Optional[Dict[str, object]], Dict[str, str]], None],
+    ) -> None:
+        """Register a hook called before each request.
+
+        The hook receives ``(method, uri, params, headers)`` and may mutate
+        the headers dict in place to inject custom headers.
+        """
+        self.before_request_hooks.append(hook)
+
+    def add_after_response_hook(self, hook: Callable) -> None:
+        """Register a hook called after each response is received.
+
+        The hook receives the :class:`~twilio.http.response.Response` object.
+        """
+        self.after_response_hooks.append(hook)
 
     async def request_async(
         self,
@@ -160,7 +197,11 @@ class ClientBase(object):
 
         uri = self.get_hostname(uri)
         filtered_data = self.copy_non_none_values(data)
-        return await self.http_client.request(
+
+        for hook in self.before_request_hooks:
+            hook(method, uri, params, headers)
+
+        response = await self.http_client.request(
             method,
             uri,
             params=params,
@@ -170,6 +211,11 @@ class ClientBase(object):
             timeout=timeout,
             allow_redirects=allow_redirects,
         )
+
+        for hook in self.after_response_hooks:
+            hook(response)
+
+        return response
 
     def copy_non_none_values(self, data):
         if isinstance(data, dict):

@@ -1,12 +1,32 @@
+import datetime
+import logging
+from email.utils import parsedate_to_datetime
 from logging import Logger
 from typing import Any, Dict, Optional, Tuple
 from urllib.parse import urlencode
 
-from requests import Response
-
 from twilio.base.exceptions import TwilioException
 from twilio.http.request import Request as TwilioRequest
 from twilio.http.response import Response as TwilioResponse
+
+
+def _parse_retry_after(header_value: Optional[str], default: float = 1.0) -> float:
+    """Parse a Retry-After header value into seconds.
+
+    Handles both integer-seconds and HTTP-date formats.
+    Falls back to ``default`` if the header is absent or unparseable.
+    """
+    if header_value is None:
+        return default
+    try:
+        return max(0.0, float(header_value))
+    except ValueError:
+        try:
+            dt = parsedate_to_datetime(header_value)
+            delta = (dt - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+            return max(0.0, delta)
+        except Exception:
+            return default
 
 
 class HttpClient(object):
@@ -50,36 +70,44 @@ class HttpClient(object):
         raise TwilioException("HttpClient is an abstract class")
 
     def log_request(self, kwargs: Dict[str, Any]) -> None:
-        """
-        Logs the HTTP request
-        """
-        self.logger.info("-- BEGIN Twilio API Request --")
+        """Logs the outgoing HTTP request at DEBUG level."""
+        self.logger.debug("-- BEGIN Twilio API Request --")
 
         if kwargs["params"]:
-            self.logger.info(
-                "{} Request: {}?{}".format(
-                    kwargs["method"], kwargs["url"], urlencode(kwargs["params"])
-                )
+            self.logger.debug(
+                "%s Request: %s?%s",
+                kwargs["method"],
+                kwargs["url"],
+                urlencode(kwargs["params"]),
             )
-            self.logger.info("Query Params: {}".format(kwargs["params"]))
+            self.logger.debug("Query Params: %s", kwargs["params"])
         else:
-            self.logger.info("{} Request: {}".format(kwargs["method"], kwargs["url"]))
+            self.logger.debug("%s Request: %s", kwargs["method"], kwargs["url"])
 
         if kwargs["headers"]:
-            self.logger.info("Headers:")
+            self.logger.debug("Headers:")
             for key, value in kwargs["headers"].items():
-                # Do not log authorization headers
                 if "authorization" not in key.lower():
-                    self.logger.info("{} : {}".format(key, value))
+                    self.logger.debug("  %s: %s", key, value)
 
-        self.logger.info("-- END Twilio API Request --")
+        self.logger.debug("-- END Twilio API Request --")
 
-    def log_response(self, status_code: int, response: Response) -> None:
-        """
-        Logs the HTTP response
-        """
-        self.logger.info("Response Status Code: {}".format(status_code))
-        self.logger.info("Response Headers: {}".format(response.headers))
+    def log_response(self, status_code: int, response: Any) -> None:
+        """Logs the HTTP response with severity based on status code."""
+        if status_code >= 500:
+            self.logger.error("Twilio API error response: HTTP %d", status_code)
+        elif status_code == 429:
+            self.logger.warning(
+                "Twilio API rate limit response: HTTP 429"
+            )
+        elif status_code >= 400:
+            self.logger.warning(
+                "Twilio API client error response: HTTP %d", status_code
+            )
+        else:
+            self.logger.debug("Twilio API response: HTTP %d", status_code)
+
+        self.logger.debug("Response Headers: %s", response.headers)
 
 
 class AsyncHttpClient(HttpClient):
