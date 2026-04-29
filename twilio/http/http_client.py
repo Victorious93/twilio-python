@@ -12,6 +12,8 @@ from twilio.http.response import Response
 
 _logger = logging.getLogger("twilio.http_client")
 
+_TRANSIENT_ERROR_CODES = {500, 502, 503, 504}
+
 
 class TwilioHttpClient(HttpClient):
     """
@@ -27,6 +29,7 @@ class TwilioHttpClient(HttpClient):
         proxy: Optional[Dict[str, str]] = None,
         max_retries: Optional[int] = None,
         max_retries_on_429: Optional[int] = None,
+        max_retries_on_error: Optional[int] = None,
     ):
         """
         Constructor for the TwilioHttpClient
@@ -42,6 +45,9 @@ class TwilioHttpClient(HttpClient):
         :param max_retries_on_429: Maximum number of retries when the API returns
             HTTP 429 Too Many Requests. Sleeps for the Retry-After duration between
             attempts. Defaults to None (no automatic retry on rate limit).
+        :param max_retries_on_error: Maximum number of retries when the API returns
+            a transient server error (500, 502, 503, 504). Uses exponential backoff
+            (1s, 2s, 4s, ...). Defaults to None (no automatic retry on server error).
         """
         super().__init__(logger, False, timeout)
         self.session = Session() if pool_connections else None
@@ -54,6 +60,7 @@ class TwilioHttpClient(HttpClient):
         self.request_hooks = request_hooks or hooks.default_hooks()
         self.proxy = proxy if proxy else {}
         self.max_retries_on_429 = max_retries_on_429
+        self.max_retries_on_error = max_retries_on_error
 
     def request(
         self,
@@ -110,7 +117,9 @@ class TwilioHttpClient(HttpClient):
             prepped_request.url, self.proxy, None, None, None
         )
 
-        attempts_remaining = self.max_retries_on_429 or 0
+        retries_429 = self.max_retries_on_429 or 0
+        retries_error = self.max_retries_on_error or 0
+        error_attempt = 0
         while True:
             start = time.monotonic()
             response = session.send(
@@ -121,18 +130,27 @@ class TwilioHttpClient(HttpClient):
             )
             elapsed_ms = (time.monotonic() - start) * 1000
 
-            if response.status_code == 429 and attempts_remaining > 0:
+            if response.status_code == 429 and retries_429 > 0:
                 retry_after = _parse_retry_after(response.headers.get("Retry-After"))
                 self.logger.warning(
                     "Twilio API rate limit hit (HTTP 429) for %s %s. "
                     "Retry-After: %.1fs. Attempts remaining: %d.",
-                    method.upper(),
-                    url,
-                    retry_after,
-                    attempts_remaining,
+                    method.upper(), url, retry_after, retries_429,
                 )
                 time.sleep(retry_after)
-                attempts_remaining -= 1
+                retries_429 -= 1
+                continue
+
+            if response.status_code in _TRANSIENT_ERROR_CODES and retries_error > 0:
+                delay = 2 ** error_attempt
+                self.logger.warning(
+                    "Twilio API transient error (HTTP %d) for %s %s. "
+                    "Retrying in %ds. Attempts remaining: %d.",
+                    response.status_code, method.upper(), url, delay, retries_error,
+                )
+                time.sleep(delay)
+                retries_error -= 1
+                error_attempt += 1
                 continue
 
             break

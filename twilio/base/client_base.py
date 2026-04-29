@@ -25,6 +25,7 @@ class ClientBase(object):
         user_agent_extensions: Optional[List[str]] = None,
         credential_provider: Optional[CredentialProvider] = None,
         max_retries_on_429: Optional[int] = None,
+        max_retries_on_error: Optional[int] = None,
     ):
         """
         Initializes the Twilio Client
@@ -40,6 +41,9 @@ class ClientBase(object):
         :param credential_provider: credential provider for authentication method that needs to be used
         :param max_retries_on_429: Number of times to retry when the API returns HTTP 429.
             Only used when http_client is not provided (default TwilioHttpClient is created).
+        :param max_retries_on_error: Number of times to retry on transient server errors
+            (500, 502, 503, 504) with exponential backoff. Only used when http_client is
+            not provided.
         """
 
         environment = environment or os.environ
@@ -62,7 +66,8 @@ class ClientBase(object):
         self.auth = (self.username, self.password)
         """ :type : tuple(str, str) """
         self.http_client: HttpClient = http_client or TwilioHttpClient(
-            max_retries_on_429=max_retries_on_429
+            max_retries_on_429=max_retries_on_429,
+            max_retries_on_error=max_retries_on_error,
         )
         """ :type : HttpClient """
 

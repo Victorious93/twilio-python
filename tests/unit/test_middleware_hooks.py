@@ -108,7 +108,9 @@ class TestClientHooksWithMaxRetriesOn429(unittest.TestCase):
             mock_cls.return_value = Mock()
             mock_cls.return_value.is_async = False
             ClientBase(username="AC123", password="token", max_retries_on_429=3)
-            mock_cls.assert_called_once_with(max_retries_on_429=3)
+            mock_cls.assert_called_once_with(
+                max_retries_on_429=3, max_retries_on_error=None
+            )
 
     def test_max_retries_on_429_not_applied_when_http_client_provided(self):
         """When a custom http_client is provided, max_retries_on_429 is ignored."""

@@ -3,7 +3,8 @@
 [![Tests](https://github.com/twilio/twilio-python/actions/workflows/test-and-deploy.yml/badge.svg)](https://github.com/twilio/twilio-python/actions/workflows/test-and-deploy.yml)
 [![PyPI](https://img.shields.io/pypi/v/twilio.svg)](https://pypi.python.org/pypi/twilio)
 [![PyPI](https://img.shields.io/pypi/pyversions/twilio.svg)](https://pypi.python.org/pypi/twilio)
-[![Learn OSS Contribution in TwilioQuest](https://img.shields.io/static/v1?label=TwilioQuest&message=Learn%20to%20contribute%21&color=F22F46&labelColor=1f243c&style=flat-square&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAASFBMVEUAAAAZGRkcHBwjIyMoKCgAAABgYGBoaGiAgICMjIyzs7PJycnMzMzNzc3UoBfd3d3m5ubqrhfrMEDu7u739/f4vSb/3AD///9tbdyEAAAABXRSTlMAAAAAAMJrBrEAAAKoSURBVHgB7ZrRcuI6EESdyxXGYoNFvMD//+l2bSszRgyUYpFAsXOeiJGmj4NkuWx1Qeh+Ekl9DgEXOBwOx+Px5xyQhDykfgq4wG63MxxaR4ddIkg6Ul3g84vCIcjPBA5gmUMeXESrlukuoK33+33uID8TWeLAdOWsKpJYzwVMB7bOzYSGOciyUlXSn0/ABXTosJ1M1SbypZ4O4MbZuIDMU02PMbauhhHMHXbmebmALIiEbbbbbUrpF1gwE9kFfRNAJaP+FQEXCCTGyJ4ngDrjOFo3jEL5JdqjF/pueR4cCeCGgAtwmuRS6gDwaRiGvu+DMFwSBLTE3+jF8JyuV1okPZ+AC4hDFhCHyHQjdjPHUKFDlHSJkHQXMB3KpSwXNGJPcwwTdZiXlRN0gSp0zpWxNtM0beYE0nRH6QIbO7rawwXaBYz0j78gxjokDuv12gVeUuBD0MDi0OQCLvDaAho4juP1Q/jkAncXqIcCfd+7gAu4QLMACCLxpRsSuQh0igu0C9Svhi7weAGZg50L3IE3cai4IfkNZAC8dfdhsUD3CgKBVC9JE5ABAFzg4QL/taYPAAWrHdYcgfLaIgAXWJ7OV38n1LEF8tt2TH29E+QAoDoO5Ve/LtCQDmKM9kPbvCEBApK+IXzbcSJ0cIGF6e8gpcRhUDogWZ8JnaWjPXc/fNnBBUKRngiHgTUSivSzDRDgHZQOLvBQgf8rRt+VdBUUhwkU6VpJ+xcOwQUqZr+mR0kvBUgv6cB4+37hQAkXqE8PwGisGhJtN4xAHMzrsgvI7rccXqSvKh6jltGlrOHA3Xk1At3LC4QiPdX9/0ndHpGVvTjR4bZA1ypAKgVcwE5vx74ulwIugDt8e/X7JgfkucBMIAr26ndnB4UCLnDOqvteQsHlgX9N4A+c4cW3DXSPbwAAAABJRU5ErkJggg==)](https://twil.io/learn-open-source)
+
+The official Python SDK for the [Twilio API](https://www.twilio.com/docs/api). Send SMS, make calls, build IVRs, generate TwiML, verify phone numbers, and access every Twilio service — all from Python.
 
 ## Documentation
 
@@ -17,8 +18,6 @@ The Python library documentation can be found [here][libdocs].
 
 ### Supported Python Versions
 
-This library supports the following Python implementations:
-
 - Python 3.7
 - Python 3.8
 - Python 3.9
@@ -27,10 +26,9 @@ This library supports the following Python implementations:
 - Python 3.12
 - Python 3.13
 
-## Installation
+---
 
-Install from PyPi using [pip](https://pip.pypa.io/en/latest/), a
-package manager for Python.
+## Installation
 
 ```shell
 pip3 install twilio
@@ -38,36 +36,29 @@ pip3 install twilio
 
 If pip install fails on Windows, check the path length of the directory. If it is greater 260 characters then enable [Long Paths](https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation) or choose other shorter location.
 
-Don't have pip installed? Try installing it, by running this from the command
-line:
+Don't have pip installed? Try installing it:
 
 ```shell
 curl https://bootstrap.pypa.io/get-pip.py | python
 ```
 
-Or, you can [download the source code
-(ZIP)](https://github.com/twilio/twilio-python/zipball/main 'twilio-python
-source code') for `twilio-python`, and then run:
+Or install from source:
 
 ```shell
 python3 setup.py install
 ```
 
 > **Info**
-> If the command line gives you an error message that says Permission Denied, try running the above commands with `sudo` (e.g., `sudo pip3 install twilio`).
+> If you see a Permission Denied error, try running the above commands with `sudo`.
 
-### Test your installation
+---
 
-Try sending yourself an SMS message. Save the following code sample to your computer with a text editor. Be sure to update the `account_sid`, `auth_token`, and `from_` phone number with values from your [Twilio account](https://console.twilio.com). The `to` phone number will be your own mobile phone.
+## Quick Start
 
 ```python
 from twilio.rest import Client
 
-# Your Account SID and Auth Token from console.twilio.com
-account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
-auth_token  = "your_auth_token"
-
-client = Client(account_sid, auth_token)
+client = Client("ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "your_auth_token")
 
 message = client.messages.create(
     to="+15558675309",
@@ -77,220 +68,303 @@ message = client.messages.create(
 print(message.sid)
 ```
 
-Save the file as `send_sms.py`. In the terminal, `cd` to the directory containing the file you just saved then run:
-
-```shell
-python3 send_sms.py
-```
-
-After a brief delay, you will receive the text message on your phone.
-
 > **Warning**
-> It's okay to hardcode your credentials when testing locally, but you should use environment variables to keep them secret before committing any code or deploying to production. Check out [How to Set Environment Variables](https://www.twilio.com/blog/2017/01/how-to-set-environment-variables.html) for more information.
+> Never hardcode credentials in production code. Use environment variables instead — see [API Credentials](#api-credentials) below.
 
-## OAuth Feature for Twilio APIs
-We are introducing Client Credentials Flow-based OAuth 2.0 authentication. This feature is currently in beta and its implementation is subject to change.
+---
 
-API examples [here](https://github.com/twilio/twilio-python/blob/main/examples/public_oauth.py)
+## API Credentials
 
-Organisation API examples [here](https://github.com/twilio/twilio-python/blob/main/examples/organization_api.py)
-
-## Use the helper library
-
-### API Credentials
-
-The `Twilio` client needs your Twilio credentials. You can either pass these directly to the constructor (see the code below) or via environment variables.
-
-Authenticating with Account SID and Auth Token:
+**Account SID and Auth Token** (from [console.twilio.com](https://console.twilio.com)):
 
 ```python
 from twilio.rest import Client
 
-account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
-auth_token  = "your_auth_token"
-client = Client(account_sid, auth_token)
+client = Client("ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "your_auth_token")
 ```
 
-Authenticating with API Key and API Secret:
+**API Key and Secret:**
 
 ```python
-from twilio.rest import Client
-
-api_key = "XXXXXXXXXXXXXXXXX"
-api_secret = "YYYYYYYYYYYYYYYYYY"
-account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 client = Client(api_key, api_secret, account_sid)
 ```
 
-Alternatively, a `Client` constructor without these parameters will
-look for `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` variables inside the
-current environment.
+**Environment variables** (recommended for production):
 
-We suggest storing your credentials as environment variables. Why? You'll never
-have to worry about committing your credentials and accidentally posting them
-somewhere public.
+```shell
+export TWILIO_ACCOUNT_SID=ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+export TWILIO_AUTH_TOKEN=your_auth_token
+```
 
 ```python
 from twilio.rest import Client
-client = Client()
+client = Client()  # reads from environment automatically
 ```
 
-### Specify Region and/or Edge
+---
 
-To take advantage of Twilio's [Global Infrastructure](https://www.twilio.com/docs/global-infrastructure), specify the target Region and Edge for the client:
+## Core Usage
 
-> **Note:** When specifying a `region` parameter for a helper library client, be sure to also specify the `edge` parameter. For backward compatibility purposes, specifying a `region` without specifying an `edge` will result in requests being routed to US1.
+### Send an SMS
 
 ```python
-from twilio.rest import Client
-
-client = Client(region='au1', edge='sydney')
+message = client.messages.create(
+    to="+15558675309",
+    from_="+15017250604",
+    body="Hello!")
+print(message.sid)
 ```
-
-A `Client` constructor without these parameters will also look for `TWILIO_REGION` and `TWILIO_EDGE` variables inside the current environment.
-
-Alternatively, you may specify the edge and/or region after constructing the Twilio client:
-
-```python
-from twilio.rest import Client
-
-client = Client()
-client.region = 'au1'
-client.edge = 'sydney'
-```
-
-This will result in the `hostname` transforming from `api.twilio.com` to `api.sydney.au1.twilio.com`.
 
 ### Make a Call
 
 ```python
-from twilio.rest import Client
-
-account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
-auth_token  = "your_auth_token"
-client = Client(account_sid, auth_token)
-
-call = client.calls.create(to="9991231234",
-                           from_="9991231234",
-                           url="http://twimlets.com/holdmusic?Bucket=com.twilio.music.ambient")
+call = client.calls.create(
+    to="+15558675309",
+    from_="+15017250604",
+    url="http://demo.twilio.com/docs/voice.xml")
 print(call.sid)
 ```
 
-### Get data about an existing call
+### Fetch an Existing Resource
 
 ```python
-from twilio.rest import Client
-
-account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
-auth_token  = "your_auth_token"
-client = Client(account_sid, auth_token)
-
 call = client.calls.get("CA42ed11f93dc08b952027ffbc406d0868")
-print(call.to)
+print(call.status)
 ```
 
-### Iterate through records
+### Iterate Through Records
 
-The library automatically handles paging for you. Collections, such as `calls` and `messages`, have `list` and `stream` methods that page under the hood. With both `list` and `stream`, you can specify the number of records you want to receive (`limit`) and the maximum size you want each page fetch to be (`page_size`). The library will then handle the task for you.
-
-`list` eagerly fetches all records and returns them as a list, whereas `stream` returns an iterator and lazily retrieves pages of records as you iterate over the collection. You can also page manually using the `page` method.
-
-`page_size` as a parameter is used to tell how many records should we get in every page and `limit` parameter is used to limit the max number of records we want to fetch.
-
-#### Use the `list` method
+`list` fetches all records eagerly; `stream` is a lazy iterator that pages on demand.
 
 ```python
-from twilio.rest import Client
+# Eager — returns a list
+messages = client.messages.list(limit=20)
 
-account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
-auth_token = "your_auth_token"
-client = Client(account_sid, auth_token)
-
-for sms in client.messages.list():
-  print(sms.to)
+# Lazy — iterates one page at a time
+for msg in client.messages.stream(limit=100):
+    print(msg.body)
 ```
 
-```python
-client.messages.list(limit=20, page_size=20)
-```
-This will make 1 call that will fetch 20 records from backend service.
+---
+
+## Asynchronous Requests
+
+Pass an `AsyncTwilioHttpClient` to use the `_async` variants of every method:
 
 ```python
-client.messages.list(limit=20, page_size=10)
-```
-This will make 2 calls that will fetch 10 records each from backend service.
-
-```python
-client.messages.list(limit=20, page_size=100)
-```
-This  will make 1 call which will fetch 100 records but user will get only 20 records.
-
-### Asynchronous API Requests
-
-By default, the Twilio Client will make synchronous requests to the Twilio API. To allow for asynchronous, non-blocking requests, we've included an optional asynchronous HTTP client. When used with the Client and the accompanying `*_async` methods, requests made to the Twilio API will be performed asynchronously.
-
-```python
+import asyncio
 from twilio.http.async_http_client import AsyncTwilioHttpClient
 from twilio.rest import Client
 
 async def main():
-    account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
-    auth_token  = "your_auth_token"
     http_client = AsyncTwilioHttpClient()
-    client = Client(account_sid, auth_token, http_client=http_client)
+    client = Client("ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "your_auth_token",
+                    http_client=http_client)
 
-    message = await client.messages.create_async(to="+12316851234", from_="+15555555555",
-                                                 body="Hello there!")
+    message = await client.messages.create_async(
+        to="+15558675309", from_="+15017250604", body="Hello async!")
+    print(message.sid)
 
 asyncio.run(main())
 ```
 
-### Enable Debug Logging
+---
 
-Log the API request and response data to the console:
+## Retry Handling
+
+### Automatic Rate-Limit Retry (HTTP 429)
+
+The client can automatically back off and retry when Twilio rate-limits a request.
+It reads the `Retry-After` header (supports both integer-seconds and HTTP-date formats)
+and sleeps for that duration before retrying.
 
 ```python
-import logging
-
-client = Client(account_sid, auth_token)
-logging.basicConfig()
-client.http_client.logger.setLevel(logging.INFO)
+# Retry up to 3 times on HTTP 429
+client = Client(account_sid, auth_token, max_retries_on_429=3)
 ```
 
-Log the API request and response data to a file:
+After all retries are exhausted the final 429 response is returned as-is.
+`RateLimitException` is available if you want to raise it explicitly:
 
 ```python
-import logging
-
-client = Client(account_sid, auth_token)
-logging.basicConfig(filename='./log.txt')
-client.http_client.logger.setLevel(logging.INFO)
-```
-
-### Handling Exceptions
-
-Version 8.x of `twilio-python` exports an exception class to help you handle exceptions that are specific to Twilio methods. To use it, import `TwilioRestException` and catch exceptions as follows:
-
-```python
-from twilio.rest import Client
-from twilio.base.exceptions import TwilioRestException
-
-account_sid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
-auth_token  = "your_auth_token"
-client = Client(account_sid, auth_token)
+from twilio.base.exceptions import RateLimitException
 
 try:
-  message = client.messages.create(to="+12316851234", from_="+15555555555",
-                                   body="Hello there!")
-except TwilioRestException as e:
-  print(e)
+    client.messages.create(...)
+except RateLimitException as e:
+    print(f"Rate limited. Retry-After: {e.retry_after}s")
 ```
 
-### Generating TwiML
+### Automatic Transient Error Retry (5xx)
 
-To control phone calls, your application needs to output [TwiML][twiml].
+Retry automatically on temporary server errors (500, 502, 503, 504) using
+exponential backoff (1s, 2s, 4s, ...):
 
-Use `twilio.twiml.Response` to easily create such responses.
+```python
+# Retry up to 3 times on 5xx errors
+client = Client(account_sid, auth_token, max_retries_on_error=3)
+```
+
+Both retry options can be combined:
+
+```python
+client = Client(
+    account_sid, auth_token,
+    max_retries_on_429=3,
+    max_retries_on_error=2,
+)
+```
+
+For full control, pass a pre-configured HTTP client:
+
+```python
+from twilio.http.http_client import TwilioHttpClient
+
+http_client = TwilioHttpClient(
+    max_retries_on_429=5,
+    max_retries_on_error=3,
+    timeout=30,
+)
+client = Client(account_sid, auth_token, http_client=http_client)
+```
+
+---
+
+## Webhook Validation and Parsing
+
+### Validate a Webhook Signature
+
+```python
+from twilio.request_validator import RequestValidator
+
+validator = RequestValidator(auth_token)
+
+# Returns True if the request is genuine
+is_valid = validator.validate(
+    uri="https://example.com/webhook",
+    params=request.form,
+    signature=request.headers["X-Twilio-Signature"],
+)
+```
+
+### Typed Webhook Event Models
+
+Parse raw webhook payloads into typed dicts with documented fields:
+
+```python
+from twilio.webhooks import WebhookEventType, parse_webhook
+
+# Returns a typed InboundSmsEvent dict
+event = parse_webhook(request.form, WebhookEventType.INBOUND_SMS)
+print(event["From"])   # "+15551234567"
+print(event["Body"])   # "Hello!"
+```
+
+Available event types:
+
+| Constant | Use case |
+|---|---|
+| `WebhookEventType.INBOUND_SMS` | Inbound SMS/MMS to your number |
+| `WebhookEventType.SMS_STATUS_CALLBACK` | Outbound message status change |
+| `WebhookEventType.VOICE_CALL` | Inbound voice call |
+| `WebhookEventType.VOICE_STATUS_CALLBACK` | Call status change |
+
+### One-Step Validate and Parse
+
+Validate the signature and return the typed event in a single call:
+
+```python
+from twilio.webhooks import WebhookEventType
+
+event = validator.validate_and_parse(
+    uri="https://example.com/webhook",
+    params=request.form,
+    signature=request.headers["X-Twilio-Signature"],
+    event_type=WebhookEventType.INBOUND_SMS,
+)
+# Raises ValueError if signature is invalid
+print(event["Body"])
+```
+
+---
+
+## Middleware Hooks
+
+Inject custom logic before every request or after every response — useful for
+logging, metrics, correlation IDs, or custom headers — without subclassing.
+
+### Before-Request Hook
+
+The hook receives `(method, uri, params, headers)` and may mutate `headers` in place:
+
+```python
+import uuid
+
+def add_request_id(method, uri, params, headers):
+    headers["X-Request-ID"] = str(uuid.uuid4())
+
+client.add_before_request_hook(add_request_id)
+```
+
+### After-Response Hook
+
+The hook receives the `Response` object:
+
+```python
+import logging
+
+logger = logging.getLogger(__name__)
+
+def log_response(response):
+    logger.info("Twilio responded with HTTP %d", response.status_code)
+
+client.add_after_response_hook(log_response)
+```
+
+Multiple hooks are called in registration order. Hooks are synchronous even
+for async requests.
+
+---
+
+## Logging
+
+All request/response details are logged at `DEBUG` level. Client errors (4xx)
+log at `WARNING`; server errors (5xx) at `ERROR`.
+
+Enable debug logging to the console:
+
+```python
+import logging
+
+logging.basicConfig()
+client.http_client.logger.setLevel(logging.DEBUG)
+```
+
+Log to a file:
+
+```python
+logging.basicConfig(filename="./twilio.log")
+client.http_client.logger.setLevel(logging.DEBUG)
+```
+
+---
+
+## Handling Exceptions
+
+```python
+from twilio.base.exceptions import TwilioRestException, RateLimitException
+
+try:
+    client.messages.create(to="+12316851234", from_="+15555555555", body="Hi")
+except RateLimitException as e:
+    print(f"Rate limited. Suggested wait: {e.retry_after}s")
+except TwilioRestException as e:
+    print(f"HTTP {e.status}: {e.msg}")
+```
+
+---
+
+## Generating TwiML
 
 ```python
 from twilio.twiml.voice_response import VoiceResponse
@@ -305,19 +379,40 @@ print(str(r))
 <Response><Say>Welcome to twilio!</Say></Response>
 ```
 
-### Other advanced examples
+---
 
-- [Learn how to create your own custom HTTP client](./advanced-examples/custom-http-client.md)
+## Region and Edge
 
-### Docker Image
+```python
+client = Client(region="au1", edge="sydney")
+# routes requests to api.sydney.au1.twilio.com
+```
 
-The `Dockerfile` present in this repository and its respective `twilio/twilio-python` Docker image are currently used by Twilio for testing purposes only.
+Or via environment variables: `TWILIO_REGION`, `TWILIO_EDGE`.
 
-### Getting help
+---
 
-If you need help installing or using the library, please check the [Twilio Support Help Center](https://support.twilio.com) first, and [file a support ticket](https://twilio.com/help/contact) if you don't find an answer to your question.
+## OAuth (Beta)
 
-If you've instead found a bug in the library or would like new features added, go ahead and open issues or pull requests against this repo!
+OAuth 2.0 Client Credentials Flow authentication is available in beta.
+
+- [Public OAuth example](https://github.com/twilio/twilio-python/blob/main/examples/public_oauth.py)
+- [Organisation API example](https://github.com/twilio/twilio-python/blob/main/examples/organization_api.py)
+
+---
+
+## Advanced
+
+- [Custom HTTP client](./advanced-examples/custom-http-client.md)
+- [Docker image](./Dockerfile) (used for Twilio CI testing)
+
+---
+
+## Getting Help
+
+- [Twilio Support Help Center](https://support.twilio.com)
+- [File a support ticket](https://twilio.com/help/contact)
+- [Open an issue or pull request](https://github.com/twilio/twilio-python/issues)
 
 [apidocs]: https://www.twilio.com/docs/api
 [twiml]: https://www.twilio.com/docs/api/twiml

@@ -160,6 +160,104 @@ class TestHttpClient429Retry(unittest.TestCase):
         self.session_mock.send.assert_called_once()
 
 
+class TestHttpClientTransientErrorRetry(unittest.TestCase):
+    def setUp(self):
+        self.session_patcher = patch("twilio.http.http_client.Session")
+        self.session_mock = Mock(wraps=Session())
+        self.request_mock = Mock()
+        self.request_mock.url = "https://api.twilio.com/"
+        self.request_mock.headers = {}
+        self.session_mock.prepare_request.return_value = self.request_mock
+        session_constructor_mock = self.session_patcher.start()
+        session_constructor_mock.return_value = self.session_mock
+
+    def tearDown(self):
+        self.session_patcher.stop()
+
+    def test_no_retry_when_param_not_set(self):
+        self.session_mock.send.return_value = _make_response(500)
+        client = TwilioHttpClient()
+
+        response = client.request("GET", "https://api.twilio.com/")
+
+        self.assertEqual(500, response.status_code)
+        self.session_mock.send.assert_called_once()
+
+    @patch("twilio.http.http_client.time.sleep")
+    def test_retries_on_500_then_succeeds(self, mock_sleep):
+        self.session_mock.send.side_effect = [
+            _make_response(500),
+            _make_response(502),
+            _make_response(200),
+        ]
+        client = TwilioHttpClient(max_retries_on_error=3)
+
+        response = client.request("GET", "https://api.twilio.com/")
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual(3, self.session_mock.send.call_count)
+
+    @patch("twilio.http.http_client.time.sleep")
+    def test_exponential_backoff(self, mock_sleep):
+        self.session_mock.send.side_effect = [
+            _make_response(503),
+            _make_response(503),
+            _make_response(503),
+            _make_response(200),
+        ]
+        client = TwilioHttpClient(max_retries_on_error=3)
+        client.request("GET", "https://api.twilio.com/")
+
+        # backoff: 2^0=1, 2^1=2, 2^2=4
+        self.assertEqual([call(1), call(2), call(4)], mock_sleep.call_args_list)
+
+    @patch("twilio.http.http_client.time.sleep")
+    def test_only_transient_codes_retried(self, mock_sleep):
+        for status in [400, 401, 403, 404]:
+            self.session_mock.send.return_value = _make_response(status)
+            client = TwilioHttpClient(max_retries_on_error=3)
+            client.request("GET", "https://api.twilio.com/")
+            mock_sleep.assert_not_called()
+            mock_sleep.reset_mock()
+
+    @patch("twilio.http.http_client.time.sleep")
+    def test_all_transient_codes_retried(self, mock_sleep):
+        for status in [500, 502, 503, 504]:
+            self.session_mock.send.side_effect = [
+                _make_response(status),
+                _make_response(200),
+            ]
+            client = TwilioHttpClient(max_retries_on_error=1)
+            response = client.request("GET", "https://api.twilio.com/")
+            self.assertEqual(200, response.status_code)
+            mock_sleep.reset_mock()
+            self.session_mock.send.side_effect = None
+
+    @patch("twilio.http.http_client.time.sleep")
+    def test_exhausts_retries_returns_error(self, mock_sleep):
+        self.session_mock.send.return_value = _make_response(503)
+        client = TwilioHttpClient(max_retries_on_error=2)
+
+        response = client.request("GET", "https://api.twilio.com/")
+
+        self.assertEqual(503, response.status_code)
+        self.assertEqual(3, self.session_mock.send.call_count)
+
+    @patch("twilio.http.http_client.time.sleep")
+    def test_429_and_error_retry_coexist(self, mock_sleep):
+        self.session_mock.send.side_effect = [
+            _make_response(429, retry_after="1"),
+            _make_response(500),
+            _make_response(200),
+        ]
+        client = TwilioHttpClient(max_retries_on_429=1, max_retries_on_error=1)
+
+        response = client.request("GET", "https://api.twilio.com/")
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual(3, self.session_mock.send.call_count)
+
+
 class TestStructuredLogging(unittest.TestCase):
     def setUp(self):
         self.session_patcher = patch("twilio.http.http_client.Session")
